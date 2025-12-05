@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tourist Incident Map – Hua Hin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- ไฟล์ CSS ของเราเอง -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS (แผนที่) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Tourist Incident Map – Hua Hin</div>
+    <div class="subtitle">บันทึกเหตุ และดูพื้นที่เสี่ยงบนแผนที่</div>
+  </header>
+
+  <!-- 👇 ต้องมีส่วนนี้อยู่จริง ๆ ใต้ header -->
+  <section class="summary-bar">
+    <div class="summary-item">
+      วันนี้: <span id="countToday">0</span> เหตุ
+    </div>
+    <div class="summary-item">
+      7 วันล่าสุด: <span id="count7Days">0</span> เหตุ
+    </div>
+    <div class="summary-item">
+      30 วันล่าสุด: <span id="count30Days">0</span> เหตุ
+    </div>
+    <div class="summary-item">
+      เหตุระดับ "พื้นที่เสี่ยง" (แดง): <span id="countHighRisk">0</span> เหตุ
+    </div>
+  </section>
+  <!-- 👆 ส่วนนี้คือ Dashboard -->
+
+
+  <main class="layout">
+    <!-- แพเนลซ้าย: ฟอร์มกรอกเหตุ -->
+    <section class="panel">
+      <h2>บันทึกเหตุในพื้นที่</h2>
+
+      <form id="incidentForm">
+        <label>
+          ประเภทเหตุ
+          <input type="text" name="type" required placeholder="เช่น ลักทรัพย์, ทะเลาะวิวาท" />
+        </label>
+
+        <label>
+          ระดับพื้นที่
+          <select name="level" required>
+            <option value="">-- เลือก --</option>
+            <option value="high">พื้นที่เสี่ยง (แดง)</option>
+            <option value="medium">พื้นที่เฝ้าระวัง (ส้ม)</option>
+            <option value="low">พื้นที่ปลอดภัย (เขียว)</option>
+          </select>
+        </label>
+
+        <label>
+          วันเวลาเกิดเหตุ
+          <input type="datetime-local" name="datetime" required />
+        </label>
+
+        <label>
+          พิกัดละติจูด (Lat)
+          <input type="number" step="0.000001" name="lat" id="latInput" required />
+        </label>
+
+        <label>
+          พิกัดลองจิจูด (Lng)
+          <input type="number" step="0.000001" name="lng" id="lngInput" required />
+        </label>
+
+        <p class="hint">💡 คลิกบนแผนที่ด้านขวา ระบบจะใส่ค่า Lat/Lng ให้อัตโนมัติ</p>
+
+        <button type="submit">บันทึกเหตุ</button>
+      </form>
+    </section>
+
+    <!-- แพเนลขวา: แผนที่ -->
+    <section class="map-panel">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Firebase (ใช้ compat version ผ่าน CDN สำหรับมือใหม่) -->
+  <!-- เวอร์ชันตัวอย่าง 10.12.2 – สามารถตาม docs Firebase เพื่ออัปเดตได้ภายหลัง :contentReference[oaicite:0]{index=0} -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- ไฟล์ JS ของเราเอง -->
+  <script src="app.js"></script>
+</body>
+</html>
